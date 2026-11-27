@@ -1,7 +1,10 @@
+-- Show diagnostic messages inline at the end of the line (off by default since Neovim 0.11)
+vim.diagnostic.config({ virtual_text = true })
+
 -- Use diagnostic functions for navigation
-local diagnostic_opts = { noremap = true, silent = true }            -- Define common options for diagnostic keymaps
-vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, diagnostic_opts) -- Map '[d' to go to the previous diagnostic
-vim.keymap.set('n', ']d', vim.diagnostic.goto_next, diagnostic_opts) -- Map ']d' to go to the next diagnostic
+local diagnostic_opts = { noremap = true, silent = true }                                                     -- Define common options for diagnostic keymaps
+vim.keymap.set('n', '[d', function() vim.diagnostic.jump({ count = -1, float = true }) end, diagnostic_opts) -- Map '[d' to go to the previous diagnostic
+vim.keymap.set('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end, diagnostic_opts)  -- Map ']d' to go to the next diagnostic
 
 -- Map '<leader>q' to toggle the location list
 vim.keymap.set('n', '<leader>q', function()
