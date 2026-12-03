@@ -1,6 +1,9 @@
 local status, ts = pcall(require, "nvim-treesitter")
 if (not status) then return end
 
+local plugin_runtime = vim.fn.stdpath("data") .. "/site/pack/core/opt/nvim-treesitter/runtime"
+vim.opt.runtimepath:append(plugin_runtime)
+
 ts.install {
   "javascript",
   "typescript",
